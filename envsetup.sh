@@ -1144,6 +1144,7 @@ function build_kernel() {
     local target_kernel_device=$1
     local target_kernel_dir=$3
     local target_kernel_source=$2
+    local target_aosp_version=$4
 
     local KERNEL_BUILD_TOP="${ANDROID_BUILD_TOP}/out-kernel/${target_kernel_source}"
 
@@ -1180,7 +1181,7 @@ function build_kernel() {
     if [[ "${SKIP_KERNEL_SYNC}" != "true" && "${SKIP_KERNEL_SYNC}" != "1" ]]; then
         echo "Syncing ${KERNEL_BUILD_TOP}"
         local target_kernel_manifest=$(echo kernel_${target_kernel_source}_manifest | tr / _)
-        local repo_init_args=("-b" "main")
+        local repo_init_args=("-b" "${target_aosp_version}")
         if [ -n "${LINEAGE_MIRROR}" ]; then
             repo_init_args+=("--reference" "${LINEAGE_MIRROR}")
         fi
